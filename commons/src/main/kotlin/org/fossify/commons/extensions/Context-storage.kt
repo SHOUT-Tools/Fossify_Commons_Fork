@@ -86,37 +86,15 @@ fun Context.hasOTGConnected(): Boolean {
 }
 
 fun Context.getStorageDirectories(): Array<String> {
-    val paths = HashSet<String>()
-    val rawExternalStorage = System.getenv("EXTERNAL_STORAGE")
-    val rawSecondaryStoragesStr = System.getenv("SECONDARY_STORAGE")
-    val rawEmulatedStorageTarget = System.getenv("EMULATED_STORAGE_TARGET")
-    if (TextUtils.isEmpty(rawEmulatedStorageTarget)) {
-        getExternalFilesDirs(null).filterNotNull().map { it.absolutePath }
-            .mapTo(paths) { it.substring(0, it.indexOf("Android/data")) }
-    } else {
-        val path = Environment.getExternalStorageDirectory().absolutePath
-        val folders = Pattern.compile("/").split(path)
-        val lastFolder = folders[folders.size - 1]
-        var isDigit = false
-        try {
-            Integer.valueOf(lastFolder)
-            isDigit = true
-        } catch (ignored: NumberFormatException) {
+    return ContextCompat.getExternalFilesDirs(this, null)
+        .filterNotNull()
+        .mapNotNull { file ->
+            // Extract the root path of the storage volume by stripping the app-specific path
+            val rootPath = file.absolutePath.substringBefore("/Android/data")
+            if (File(rootPath).exists()) rootPath else null
         }
-
-        val rawUserId = if (isDigit) lastFolder else ""
-        if (TextUtils.isEmpty(rawUserId)) {
-            paths.add(rawEmulatedStorageTarget!!)
-        } else {
-            paths.add(rawEmulatedStorageTarget + File.separator + rawUserId)
-        }
-    }
-
-    if (!TextUtils.isEmpty(rawSecondaryStoragesStr)) {
-        val rawSecondaryStorages = rawSecondaryStoragesStr!!.split(File.pathSeparator.toRegex()).dropLastWhile(String::isEmpty).toTypedArray()
-        Collections.addAll(paths, *rawSecondaryStorages)
-    }
-    return paths.map { it.trimEnd('/') }.toTypedArray()
+        .distinct()
+        .toTypedArray()
 }
 
 fun Context.getHumanReadablePath(path: String): String {
