@@ -86,6 +86,7 @@ fun Context.hasOTGConnected(): Boolean {
     }
 }
 
+// Potentially buggy on OxygenOS
 fun Context.getStorageDirectories(): Array<String> {
     return ContextCompat.getExternalFilesDirs(this, null)
         .filterNotNull()

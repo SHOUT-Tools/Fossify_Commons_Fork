@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme.Base" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="AppTheme.Base" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="colorPrimary">@color/color_primary</item>
         <item name="colorPrimaryDark">@color/color_primary_dark</item>
         <item name="colorAccent">@color/color_accent</item>
@@ -23,7 +23,7 @@
         <item name="radioButtonStyle">@style/MyRadioButtonStyle</item>
     </style>
 
-    <style name="AppTheme.Base.Core" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="AppTheme.Base.Core" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="android:colorControlHighlight">@color/activated_item_foreground</item>
         <item name="colorControlHighlight">@color/activated_item_foreground</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
@@ -33,7 +33,7 @@
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <style name="AppTheme.Base.System" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="AppTheme.Base.System" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="colorPrimary">@color/you_primary_color</item>
         <item name="colorPrimaryDark">@color/you_primary_dark_color</item>
         <item name="colorAccent">@color/you_primary_color</item>
@@ -60,7 +60,7 @@
         <item name="radioButtonStyle">@style/MyRadioButtonStyle</item>
     </style>
 
-    <style name="AppTheme.Base.System.Light" parent="Theme.Material3.Light.NoActionBar">
+    <style name="AppTheme.Base.System.Light" parent="Theme.Material3Expressive.Light.NoActionBar">
         <item name="colorPrimary">@color/you_primary_color</item>
         <item name="colorPrimaryDark">@color/you_primary_dark_color</item>
         <item name="colorAccent">@color/you_primary_color</item>
@@ -149,7 +149,7 @@
         <item name="android:textColor">@color/you_neutral_text_color</item>
     </style>
 
-    <style name="TranslucentTheme" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="TranslucentTheme" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="colorPrimaryDark">@android:color/transparent</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
         <item name="actionOverflowMenuStyle">@style/TopPopupMenu.Overflow.Dark</item>
@@ -261,7 +261,7 @@
         <item name="android:buttonBarNeutralButtonStyle">@style/MaterialDialogButtonStyle</item>
     </style>
 
-    <style name="Theme.Transparent" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.Transparent" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -518,7 +518,7 @@
         <item name="android:textColor">@color/dark_grey</item>
     </style>
 
-    <style name="AppTheme.White.NoActionBar" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="AppTheme.White.NoActionBar" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="colorPrimary">@color/md_grey_white</item>
         <item name="colorPrimaryDark">@color/md_grey_white_dark</item>
         <item name="colorAccent">@color/md_grey_white</item>
@@ -553,7 +553,7 @@
         <item name="android:textColor">@color/md_grey_white</item>
     </style>
 
-    <style name="AppTheme.BlackAndWhite.NoActionBar" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="AppTheme.BlackAndWhite.NoActionBar" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="colorPrimary">@color/md_grey_black</item>
         <item name="colorPrimaryDark">@color/md_grey_black_dark</item>
         <item name="colorAccent">@color/md_grey_black</item>
