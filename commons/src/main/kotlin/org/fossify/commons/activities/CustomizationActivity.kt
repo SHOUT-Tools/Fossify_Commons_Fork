@@ -589,7 +589,6 @@ class CustomizationActivity : BaseSimpleActivity() {
 
             else -> {
                 binding.applyToAll.isChecked = false
-                PurchaseThankYouDialog(this)
             }
         }
     }

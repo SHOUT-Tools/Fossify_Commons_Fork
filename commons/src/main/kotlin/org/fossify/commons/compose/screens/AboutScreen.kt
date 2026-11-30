@@ -29,7 +29,6 @@ internal fun AboutScreen(
 ) {
     SimpleColumnScaffold(title = stringResource(id = R.string.about), goBack = goBack) {
         aboutSection()
-        helpUsSection()
         socialSection()
         otherSection()
 //        SettingsListItem(text = stringResource(id = R.string.about_footer))
