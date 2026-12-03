@@ -28,8 +28,7 @@ internal fun AboutScreen(
     otherSection: @Composable () -> Unit,
 ) {
     SimpleColumnScaffold(title = stringResource(id = R.string.about), goBack = goBack) {
-        aboutSection()
-        socialSection()
+//        aboutSection()
         otherSection()
 //        SettingsListItem(text = stringResource(id = R.string.about_footer))
     }
@@ -95,30 +94,22 @@ internal fun OtherSection(
     packageName: String,
     onVersionClick: () -> Unit,
 ) {
-    SettingsGroup(title = {
-        SettingsTitleTextComponent(
-            text = stringResource(id = R.string.other),
-            modifier = titleStartPadding
-        )
-    }) {
-        if (showMoreApps) {
-            TwoLinerTextItem(
-                click = onMoreAppsClick,
-                text = stringResource(id = R.string.more_fossify_apps),
-                icon = R.drawable.ic_apps_vector
-            )
-        }
-
+//    SettingsGroup(title = {
+//        SettingsTitleTextComponent(
+//            text = stringResource(id = R.string.other),
+//            modifier = titleStartPadding
+//        )
+//    }) {
         TwoLinerTextItem(
             click = onPrivacyPolicyClick,
             text = stringResource(id = R.string.privacy_policy),
             icon = R.drawable.ic_policy_outline_vector
         )
-        TwoLinerTextItem(
-            click = onLicenseClick,
-            text = stringResource(id = R.string.third_party_licences),
-            icon = R.drawable.ic_article_outline_vector
-        )
+//        TwoLinerTextItem(
+//            click = onLicenseClick,
+//            text = stringResource(id = R.string.third_party_licences),
+//            icon = R.drawable.ic_article_outline_vector
+//        )
         SettingsListItem(
             tint = SimpleTheme.colorScheme.onSurface,
             click = onVersionClick,
@@ -129,7 +120,7 @@ internal fun OtherSection(
             overflow = TextOverflow.Ellipsis
         )
         SettingsHorizontalDivider()
-    }
+//    }
 }
 
 
@@ -152,14 +143,6 @@ internal fun AboutSection(
                 click = onFAQClick,
                 text = stringResource(id = R.string.frequently_asked_questions),
                 icon = R.drawable.ic_help_outline_vector
-            )
-        }
-
-        if (setupKnownIssues) {
-            TwoLinerTextItem(
-                click = onKnownIssuesClick,
-                text = stringResource(R.string.known_issues),
-                icon = R.drawable.ic_bug_report_outline_vector
             )
         }
 
@@ -253,8 +236,8 @@ private fun AboutScreenPreview() {
             },
             aboutSection = {
                 AboutSection(
-                    setupFAQ = true,
-                    setupKnownIssues = true,
+                    setupFAQ = false,
+                    setupKnownIssues = false,
                     onFAQClick = {},
                     onKnownIssuesClick = {},
                     onEmailClick = {})
@@ -268,7 +251,7 @@ private fun AboutScreenPreview() {
             }
         ) {
             OtherSection(
-                showMoreApps = true,
+                showMoreApps = false,
                 onMoreAppsClick = {},
                 onPrivacyPolicyClick = {},
                 onLicenseClick = {},
